@@ -1,0 +1,1 @@
+This describes the model configuration, initial condition creation, and basic output analysis for the rotating gravity current test case.
