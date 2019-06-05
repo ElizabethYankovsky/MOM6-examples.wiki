@@ -17,10 +17,10 @@ The initial conditions consist of: topography, a forcing file, and temperature a
 ## Z* Coordinates
 To define the topography, we first specify the following in the MOM_input file:
 
-``TOPO_FILE = "topog.nc"          ! default = "topog.nc"
+```TOPO_FILE = "topog.nc"          ! default = "topog.nc"
                                  ! The file from which the bathymetry is read.
 TOPO_VARNAME = "depth"           ! default = "depth"`
-                                 ! The name of the bathymetry variable in TOPO_FILE.``
+                                 ! The name of the bathymetry variable in TOPO_FILE.```
 
 ## Layer Coordinates
 
