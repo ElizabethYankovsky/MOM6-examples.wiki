@@ -192,7 +192,7 @@ variables:
 }
 ```
 ## Layer Coordinates
-Defining initial temperature and salinity conditions as well as setting up the coordinates in layer coordinates is slightly more challenging, since the coordinates are densities rather than depths. Here are the relevant parameters in MOM_input:
+Defining initial temperature and salinity conditions as well as setting up the coordinates in Layer mode is slightly more challenging than Z*, since the coordinates are densities rather than depths. Here are the relevant parameters in MOM_input:
 ```
 COORD_CONFIG = "ts_profile"     !
                                 ! This specifies how layers are to be defined:
@@ -243,7 +243,7 @@ variables:
 		SALT:units = "PSU" ;
 }
 ```
-2. We define the initial conditions in the file 'IC_TS.nc`. This contains 3D arrays of the initial temperature and salinity values, but not the thicknesses of these layers (done in the next step). This is different than the Z* case because in this initial condition file we will include layers that are initially unfilled (we will give them very small thickness in the next step). The header of `IC_TS.nc` should appear as:
+2. We define the initial conditions in the file `IC_TS.nc`. This contains 3D arrays of the initial temperature and salinity values, but not the thicknesses of these layers (done in the next step). This is different than the Z* case because in this initial condition file we will include layers that are initially unfilled (we will give them very small thickness in the next step). The header of `IC_TS.nc` should appear as:
 ```
 ncdump -h IC_TS.nc
 netcdf IC_TS {
@@ -276,7 +276,7 @@ variables:
 		SALT:units = "PSU" ;
 }
 ```
-3. We have specified the initial densities of the layers - now we must specify how thick each density layer is. This is done in the `thickness_file.nc`. Again, some layers are initially unfilled, as we have negative buoyancy forcing on the shelf that creates highly dense waters that are not present in the initial conditions. We therefore initialize the model to have density classes that are initially infinitesimally thin. The parameter `ADJUST_THICKNESS` adjusts all the layers to take into account the topography. 
+3. We have specified the initial temperature and salinities of the layers - now we must specify how thick each layer is (in meters). This is done in the `thickness_file.nc`. Again, some layers are initially unfilled, as we have negative buoyancy forcing on the shelf that creates highly dense waters. We therefore initialize the model to have TS layers that are initially infinitesimally thin. The parameter `ADJUST_THICKNESS` adjusts all the layers to take into account the topography. 
 # Sponge and Tracer
 
 # Runtime Parameters
