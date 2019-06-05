@@ -135,6 +135,9 @@ variables:
 		SSS:units = "psu" ;
 }
 ```
+This forcing.nc file (or forcing3D.nc for the 3D simulations) is created using `Initial conditions - forcing.ipynb`. 
+
+Again, the topography and forcing files are generated in the same way regardless of whether we are in Z* or Layer coordinates. We now move on to setting up the initial temperature, salinity, and coordinates. This is done differently based on which coordinate system we are employing.
 
 ## Z* Coordinates
 
