@@ -278,6 +278,46 @@ variables:
 ```
 3. We have specified the initial temperature and salinities of the layers - now we must specify how thick each layer is (in meters). This is done in the `thickness_file.nc`. Again, some layers are initially unfilled, as we have negative buoyancy forcing on the shelf that creates highly dense waters. We therefore initialize the model to have TS layers that are initially infinitesimally thin. The parameter `ADJUST_THICKNESS` adjusts all the layers to take into account the topography. 
 # Sponge and Tracer
+This experiment is designed to have its own packages for a passive tracer and an offshore sponge. The code for the tracer can be viewed in `MOM6-examples/src/MOM6/src/tracer/RGC_tracer.F90`. The tracer is a passive dye that tracks the water from the forcing region as it propagates offshore. Values of the tracer are set to 1.0 at the surface of the forcing region at each time step, and damped to zero within the sponge boundary offshore. The sponge boundary code is located in `MOM6-examples/src/MOM6/src/user/RGC_initialization.F90`. In MOM_input, the following need to be added:
+```
+SPONGE = True                   !   [Boolean] default = False
+                                ! If true, sponges may be applied anywhere in the domain.
+                                ! The exact location and properties of those sponges are
+                                ! specified via SPONGE_CONFIG.
+SPONGE_CONFIG = "RGC"           ! default = "file"
+                                ! A string that sets how the sponges are configured:
+                                !     file - read sponge properties from the file
+                                !       specified by (SPONGE_FILE).
+                                !     ISOMIP - apply ale sponge in the ISOMIP case
+                                !     IDEAL_IS - apply sponge in the IDEAL_IS case
+                                !     DOME - use a slope and channel configuration for the
+                                !       DOME sill-overflow test case.
+                                !     BFB - Sponge at the southern boundary of the domain
+                                !       for buoyancy-forced basin case.
+                                !     USER - call a user modified routine.
+IDEAL_IS_TNUDG = 10.0           !   [not defined] default = 0.0
+                                ! Nudging time scale for sponge layers (days)
+IDEAL_IS_SPONGE_FILE = "sponge_IC.nc" !
+                                ! The name of the file with temps., salts. and interfaces to
+                                !  damp toward.
+SPONGE_PTEMP_VAR = "Temp"       ! default = "Temp"
+                                ! The name of the potential temperature variable in
+                                ! SPONGE_STATE_FILE.
+SPONGE_SALT_VAR = "Salt"        ! default = "Salt"
+                                ! The name of the salinity variable in
+                                ! SPONGE_STATE_FILE.
+SPONGE_ETA_VAR = "eta"          ! default = "eta"
+                                ! The name of the interface height variable in
+                                ! SPONGE_STATE_FILE.
+SPONGE_H_VAR = "h"              ! default = "h"
+                                ! The name of the layer thickness variable in
+                                ! SPONGE_STATE_FILE.
+SPONGE_UV = True                !   [Boolean] default = False
+                                ! Apply sponges in u and v, in addition to tracers.
+USE_RGC_TRACER = True     ! Using my passive tracer configuration.
+CONT_SHELF_LENGTH = 15.0        ! Where tracer is set to 1.0 at surface.
+```
+In order to turn on the sponge, we see that we need the file `sponge_IC.nc`. This is created by running the model with the sponge turned off for one time step. The model will generate an `Initial_state.nc` file which should be renamed to `sponge_IC.nc` and placed within the `INPUT/` directory. Then, the sponge can be turned on (TRUE) and as the model runs it will damp tracers and velocities within the offshore boundary to the initial conditions. 
 
 # Runtime Parameters
 
