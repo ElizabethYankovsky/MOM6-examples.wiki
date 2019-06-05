@@ -1,4 +1,5 @@
 This page describes the model setup, initial conditions, and basic output processing for the rotating_gravity_current test case within MOM6-examples.
+Written by Elizabeth Yankovsky, June 2019. For any questions please contact eyankovsky@gmail.com.
 ***
 # Overview
 The rotating gravity current experiment is meant to simulate an idealized gravity current or overflow. A shallow continental shelf region undergoes constant in time, negative buoyancy forcing comprised of a heat flux and an evaporative flux. Both are directed out of the ocean, creating dense water on the shelf. This may simulate dense water formation in the Arctic, where cooling combined with ice formation in the fall and winter months creates a buildup of highly dense waters in the shallow continental shelf seas. The experiment is carried out for 60 days, by which point a steady state is achieved. The experiment assumes an f-plane, causing the gravity current to be influenced by rotation. The main dynamics involve:
@@ -140,6 +141,17 @@ This forcing.nc file (or forcing3D.nc for the 3D simulations) is created using `
 Again, the topography and forcing files are generated in the same way regardless of whether we are in Z* or Layer coordinates. We now move on to setting up the initial temperature, salinity, and coordinates. This is done differently based on which coordinate system we are employing.
 
 ## Z* Coordinates
+To define initial conditions in Z* coordinates from an initial grid in pure Z space, we modify MOM_input as follows:
+```
+COORD_CONFIG = "linear"              !
+THICKNESS_CONFIG = "uniform"         !
+INIT_LAYERS_FROM_Z_FILE = True       ! Doing this instead of TS_CONFIG="file" and TS_FILE="filename"
+TEMP_SALT_Z_INIT_FILE = "IC_TS.nc"   !Initial conditions file
+Z_INIT_FILE_PTEMP_VAR = "PTEMP"      !Variable name for potential temperature
+Z_INIT_FILE_SALT_VAR = "SALT"        !Variable name for salt
+Z_INIT_ALE_REMAPPING = True          !
+Z_INIT_REMAP_OLD_ALG = False         !
+REMAP_UV_USING_OLD_ALG = False       !
 
 ## Layer Coordinates
 
