@@ -1,7 +1,7 @@
 This page describes the model setup, initial conditions, and basic output processing for the rotating_gravity_current test case within MOM6-examples.
 ***
 # Overview
-The rotating gravity current experiment is meant to simulate an idealized gravity current or overflow. A shallow continental shelf region undergoes constant in time, negative buoyancy forcing comprised of a heat flux and an evaporative flux. Both are directed out of the ocean, creating dense water on the shelf. This may simulate dense water formation in the Arctic, where cooling combined with ice formation in the fall and winter months create a buildup of highly dense waters in the shallow continental shelf seas. The experiment is carried out for ~60 days, by which point a steady state is achieved. The experiment assumes an f-plane, causing the gravity current to be influenced by rotation. The main dynamics involve:
+The rotating gravity current experiment is meant to simulate an idealized gravity current or overflow. A shallow continental shelf region undergoes constant in time, negative buoyancy forcing comprised of a heat flux and an evaporative flux. Both are directed out of the ocean, creating dense water on the shelf. This may simulate dense water formation in the Arctic, where cooling combined with ice formation in the fall and winter months creates a buildup of highly dense waters in the shallow continental shelf seas. The experiment is carried out for 60 days, by which point a steady state is achieved. The experiment assumes an f-plane, causing the gravity current to be influenced by rotation. The main dynamics involve:
 1. The creation of a bottom-intensified and compensating surface-intensified geostrophic jet as the dense water moves offshore along the bottom and return flow flows into the shelf near the surface. 
 2. Breaking of geostrophy by bottom friction and symmetric instability in the 2D cases, development of baroclinic instability in the 3D case.
 3. Dissipation of geostrophic energy and mixing by various mechanisms including symmetric instability, eddy-driven stirring combined with viscous effects, parameterized shear mixing (Jackson shear mixing parameterization is employed), and numerical mixing in the Z* coordinates.
@@ -17,3 +17,9 @@ Below, we will examine how to create initial conditions for both Z* and layer co
 ## Z* Coordinates
 
 ## Layer Coordinates
+
+# Sponge and Tracer
+
+# Runtime Parameters
+
+# Restarts and Output
