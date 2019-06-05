@@ -7,15 +7,19 @@ The rotating gravity current experiment is meant to simulate an idealized gravit
 3. Dissipation of geostrophic energy and mixing by various mechanisms including symmetric instability, eddy-driven stirring combined with viscous effects, parameterized shear mixing (Jackson shear mixing parameterization is employed), and numerical mixing in the Z* coordinates.
 The test case allows one to examine how different mixing parameterizations, resolutions, and coordinate systems influence representation of rotating gravity current dynamics and instability dynamics.
 
-There are four simulation directories in this test case: `Layersetup_2D`, `Layersetup_3D`, `Zsetup_2D`, and `Zsetup_3D`. All cases are identical with the exception of the coordinate system (layer coordinates in the first two and Z* ALE coordinates in the second two) and dimension. Within each simulation directory there are three Jupyter notebooks for generating the initial conditions. For example, within `Zsetup_2D`: `Initial conditions - 2D Z.ipynb` generates initial temperature and salinity conditions, `Initial conditions - forcing.ipynb` generates the surface forcing initial conditions, and `Initial conditions - topography.ipynb` generates the topography. There is also a notebook for basic plotting of the output data, titled `Analysis --xz fields.ipynb`.
+There are four simulation directories in this test case: `Layersetup_2D`, `Layersetup_3D`, `Zsetup_2D`, and `Zsetup_3D`. All cases are identical with the exception of the coordinate system (layer coordinates in the first two and Z* ALE coordinates in the second two) and dimension. Within each simulation directory there are three Jupyter notebooks for generating the initial conditions. For example, within `Zsetup_2D`: `Initial conditions - 2D Z.ipynb` generates initial temperature and salinity conditions, `Initial conditions - forcing.ipynb` generates the surface forcing initial conditions, and `Initial conditions - topography.ipynb` generates the topography. There is also a notebook for basic plotting of the output data, titled `Analysis -- xz fields.ipynb`.
 
 Below, we will examine how to create initial conditions for both Z* and layer coordinates (slightly more complicated in the latter), how to modify MOM_input and other runtime features, and how to handle output and restarts. 
 ***
 
 # Initial Conditions
-
+The initial conditions consist of: topography, a forcing file, and temperature and salinity fields. For the layer case, we must also specify density coordinates. The topography and forcing files are the same for all four simulations, differences arise in the T and S initial conditions. All of the input files are NetCDF files that are stored in the `INPUT/` directory within each simulation directory. To see the contents of a NetCDF file, execute `ncdump -h filename.nc`.
 ## Z* Coordinates
-
+To define the topography, we first specify the following in the MOM_input file:
+`TOPO_FILE = "topog.nc"          ! default = "topog.nc"`
+                                `! The file from which the bathymetry is read.`
+`TOPO_VARNAME = "depth"          ! default = "depth"`
+                                `! The name of the bathymetry variable in TOPO_FILE.`
 ## Layer Coordinates
 
 # Sponge and Tracer
