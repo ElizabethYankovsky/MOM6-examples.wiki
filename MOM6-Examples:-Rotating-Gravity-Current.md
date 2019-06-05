@@ -43,7 +43,98 @@ variables:
 		depth:units = "meters" ;
 }
 ```
-Note that even though this a 2D case (640 points in the x direction), we still have 4 points in y -- this is because the minimum number of halo points (specified in MOM_input) is 4.
+The values of depth for this case range from 40 to 2500 meters (and are all positive). Note that even though this a 2D case (640 points in the x direction), we still have 4 points in y -- this is because the minimum number of halo points (specified in MOM_input) is 4.
+
+### Forcing
+To define the buoyancy forcing, we first specify the following in the MOM_input file:
+```
+BUOY_CONFIG = "file"            !
+                                ! The character string that indicates how buoyancy forcing
+                                ! is specified. Valid options include (file), (zero),
+                                ! (linear), (USER), and (NONE).
+```
+Then, a file containing all the forcing fields must be specified for each of the forcing fields as shown. In this case, all the fields are set to zero within the forcing file with the exception of the sensible heat flux and evaporation. Additionally, this file must contain a reference surface salinity and temperature.
+```
+LONGWAVE_FILE = "forcing.nc"    !
+                                ! The file with the longwave heat flux, in the variable
+                                ! given by LONGWAVE_FORCING_VAR.
+SHORTWAVE_FILE = "forcing.nc"   !
+                                ! The file with the shortwave heat flux, in the variable
+                                ! given by SHORTWAVE_FORCING_VAR.
+EVAPORATION_FILE = "forcing.nc" !
+                                ! The file with the evaporative moisture flux, in the
+                                ! variable given by EVAP_FORCING_VAR.
+LATENTHEAT_FILE = "forcing.nc"  !
+                                ! The file with the latent heat flux, in the variable
+                                ! given by LATENT_FORCING_VAR.
+SENSIBLEHEAT_FILE = "forcing.nc" !
+                                ! The file with the sensible heat flux, in the variable
+                                ! given by SENSIBLE_FORCING_VAR.
+RAIN_FILE = "forcing.nc"        !
+                                ! The file with the liquid precipitation flux, in the
+                                ! variable given by RAIN_FORCING_VAR.
+SNOW_FILE = "forcing.nc"        !
+                                ! The file with the frozen precipitation flux, in the
+                                ! variable given by SNOW_FORCING_VAR.
+RUNOFF_FILE = "forcing.nc"      !
+                                ! The file with the fresh and frozen runoff/calving
+                                ! fluxes, in variables given by LIQ_RUNOFF_FORCING_VAR
+                                ! and FROZ_RUNOFF_FORCING_VAR.
+SSTRESTORE_FILE = "forcing.nc"  !
+                                ! The file with the SST toward which to restore in the
+                                ! variable given by SST_RESTORE_VAR.
+SALINITYRESTORE_FILE = "forcing.nc" !
+                                ! The file with the surface salinity toward which to
+                                ! restore in the variable given by SSS_RESTORE_VAR.
+```
+
+If we examine the contents of forcing.nc (again, should be placed into the `INPUT/` directory of the simulation):
+```
+ncdump -h forcing.nc
+netcdf forcing {
+dimensions:
+	TIME = UNLIMITED ; // (1 currently)
+	LAT = 4 ;
+	LON = 640 ;
+variables:
+	double TIME(TIME) ;
+		TIME:standard_name = "time" ;
+		TIME:units = "days since 0001-01-01 00:00:00" ;
+	double evap(TIME, LAT, LON) ;
+		evap:standard_name = "Salt flux forcing = evaporation (both negative)" ;
+		evap:units = "kg/(m^2*s)" ;
+	double LW(TIME, LAT, LON) ;
+		LW:standard_name = "Longwave flux downward" ;
+		LW:units = "W/m^2" ;
+	double SW(TIME, LAT, LON) ;
+		SW:standard_name = "Shortwave flux downward" ;
+		SW:units = "W/m^2" ;
+	double sensible(TIME, LAT, LON) ;
+		sensible:standard_name = "Sensible heat flux into ocean" ;
+		sensible:units = "W/m^2" ;
+	double latent(TIME, LAT, LON) ;
+		latent:standard_name = "Latent heat flux into ocean" ;
+		latent:units = "W/m^2" ;
+	double liq_precip(TIME, LAT, LON) ;
+		liq_precip:standard_name = "Liquid precipitation into ocean" ;
+		liq_precip:units = "kg/(m^2*s)" ;
+	double froz_precip(TIME, LAT, LON) ;
+		froz_precip:standard_name = "Frozen precipitation into ocean" ;
+		froz_precip:units = "kg/(m^2*s)" ;
+	double liq_runoff(TIME, LAT, LON) ;
+		liq_runoff:standard_name = "Liquid runoff into ocean" ;
+		liq_runoff:units = "kg/(m^2*s)" ;
+	double froz_runoff(TIME, LAT, LON) ;
+		froz_runoff:standard_name = "Frozen runoff into ocean" ;
+		froz_runoff:units = "kg/(m^2*s)" ;
+	double SST(TIME, LAT, LON) ;
+		SST:standard_name = "Reference surface SST" ;
+		SST:units = "Celsius" ;
+	double SSS(TIME, LAT, LON) ;
+		SSS:standard_name = "Reference surface SSS" ;
+		SSS:units = "psu" ;
+}
+```
 
 ## Z* Coordinates
 
