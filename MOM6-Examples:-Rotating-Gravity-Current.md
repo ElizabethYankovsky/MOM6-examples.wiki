@@ -16,10 +16,10 @@ Below, we will examine how to create initial conditions for both Z* and layer co
 The initial conditions consist of: topography, a forcing file, and temperature and salinity fields. For the layer case, we must also specify density coordinates. The topography and forcing files are the same for all four simulations, differences arise in the T and S initial conditions. All of the input files are NetCDF files that are stored in the `INPUT/` directory within each simulation directory. To see the contents of a NetCDF file, execute `ncdump -h filename.nc`.
 ## Z* Coordinates
 To define the topography, we first specify the following in the MOM_input file:
-`TOPO_FILE = "topog.nc"          ! default = "topog.nc"`
-                                `! The file from which the bathymetry is read.`
-`TOPO_VARNAME = "depth"          ! default = "depth"`
-                                `! The name of the bathymetry variable in TOPO_FILE.`
+``TOPO_FILE = "topog.nc"          ! default = "topog.nc"
+                                 ! The file from which the bathymetry is read.
+TOPO_VARNAME = "depth"           ! default = "depth"`
+                                 ! The name of the bathymetry variable in TOPO_FILE.``
 ## Layer Coordinates
 
 # Sponge and Tracer
