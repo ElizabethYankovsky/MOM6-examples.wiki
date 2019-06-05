@@ -1,5 +1,6 @@
 This page describes the model setup, initial conditions, and basic output processing for the rotating_gravity_current test case within MOM6-examples.
-Written by Elizabeth Yankovsky, June 2019. For any questions please contact eyankovsky@gmail.com.
+
+_Written by Elizabeth Yankovsky, June 2019. For any questions please contact eyankovsky@gmail.com._
 ***
 # Overview
 The rotating gravity current experiment is meant to simulate an idealized gravity current or overflow. A shallow continental shelf region undergoes constant in time, negative buoyancy forcing comprised of a heat flux and an evaporative flux. Both are directed out of the ocean, creating dense water on the shelf. This may simulate dense water formation in the Arctic, where cooling combined with ice formation in the fall and winter months creates a buildup of highly dense waters in the shallow continental shelf seas. The experiment is carried out for 60 days, by which point a steady state is achieved. The experiment assumes an f-plane, causing the gravity current to be influenced by rotation. The main dynamics involve:
@@ -152,7 +153,44 @@ Z_INIT_FILE_SALT_VAR = "SALT"        !Variable name for salt
 Z_INIT_ALE_REMAPPING = True          !
 Z_INIT_REMAP_OLD_ALG = False         !
 REMAP_UV_USING_OLD_ALG = False       !
-
+```
+The `IC_TS.nc` file is created using the notebooks `Initial conditions - 2D Z.ipynb` or `Initial conditions - 3D Z.ipynb`, for 2D and 3D Z* simulations respectively. `IC_TS.nc` should be stored in the simulation `INPUT/` directory and its header should appear as follows:
+```
+ncdump -h IC_TS.nc
+netcdf IC_TS {
+dimensions:
+	TIME = 1 ;
+	DEPTH = 120 ;
+	LAT = 4 ;
+	LON = 640 ;
+variables:
+	double LAT(LAT) ;
+		LAT:standard_name = "YC (y coordinate at center of grid cell)" ;
+		LAT:units = "km" ;
+		LAT:cartesian_axis = "Y" ;
+	double LON(LON) ;
+		LON:standard_name = "XC (x coordinate at center of grid cell)" ;
+		LON:units = "km" ;
+		LON:cartesian_axis = "X" ;
+	double TIME(TIME) ;
+		TIME:standard_name = "time" ;
+		TIME:units = "days since 0001-01-01 00:00:00" ;
+		TIME:calendar = "noleap" ;
+		TIME:cartesian_axis = "T" ;
+	double DEPTH(DEPTH) ;
+		DEPTH:standard_name = "Z coordinate" ;
+		DEPTH:units = "m" ;
+		DEPTH:cartesian_axis = "Z" ;
+	float PTEMP(TIME, DEPTH, LAT, LON) ;
+		PTEMP:_FillValue = -1.e+34f ;
+		PTEMP:standard_name = "Initial potential temperature referenced to 0dbar" ;
+		PTEMP:units = "Celsius" ;
+	float SALT(TIME, DEPTH, LAT, LON) ;
+		SALT:_FillValue = -1.e+34f ;
+		SALT:standard_name = "Initial salinity" ;
+		SALT:units = "PSU" ;
+}
+```
 ## Layer Coordinates
 
 # Sponge and Tracer
