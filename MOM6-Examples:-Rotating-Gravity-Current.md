@@ -42,7 +42,8 @@ variables:
 		depth:standard_name = "topographic depth at cell centers" ;
 		depth:units = "meters" ;
 }
-'''
+```
+Note that even though this a 2D case (640 points in the $x$ direction), we still have 4 points in $y$ -- this is because the minimum number of halo points (specified in MOM_input) is 4.
 
 ## Z* Coordinates
 
