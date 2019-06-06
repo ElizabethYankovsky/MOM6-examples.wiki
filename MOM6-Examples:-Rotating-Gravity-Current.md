@@ -45,7 +45,7 @@ variables:
 		depth:units = "meters" ;
 }
 ```
-The values of depth for this case range from 40 to 2500 meters (and are all positive). Note that even though this a 2D case (640 points in the x direction), we still have 4 points in y -- this is because the minimum number of halo points (specified in MOM_input) is 4.
+The values of depth for this case range from 40 to 2500 meters (and are all positive). Note that even though this a 2D case (640 points in the x direction), we still have 4 points in y - this is because the minimum number of halo points (specified in MOM_input) is 4.
 
 ### Forcing
 To define the buoyancy forcing, we first specify the following in the MOM_input file:
@@ -243,7 +243,7 @@ variables:
 		SALT:units = "PSU" ;
 }
 ```
-2. We define the initial conditions in the file `IC_TS.nc`. This contains 3D arrays of the initial temperature and salinity values, but not the thicknesses of these layers (done in the next step). This is different than the Z* case because in this initial condition file we will include layers that are initially unfilled (we will give them very small thickness in the next step). The header of `IC_TS.nc` should appear as:
+2. We define the initial conditions in the file `IC_TS.nc`. This contains 3D arrays of the initial temperature and salinity values, but not the thicknesses of these layers (done in the next step). This is different than the Z* case because in this initial condition file we will include higher density layers that are initially unfilled (we will give them very small thicknesses in the next step). The header of `IC_TS.nc` should appear as:
 ```
 ncdump -h IC_TS.nc
 netcdf IC_TS {
@@ -276,9 +276,9 @@ variables:
 		SALT:units = "PSU" ;
 }
 ```
-3. We have specified the initial temperature and salinities of the layers - now we must specify how thick each layer is (in meters). This is done in the `thickness_file.nc`. Again, some layers are initially unfilled, as we have negative buoyancy forcing on the shelf that creates highly dense waters. We therefore initialize the model to have TS layers that are initially infinitesimally thin. The parameter `ADJUST_THICKNESS` adjusts all the layers to take into account the topography. 
+3. We have specified the initial temperature and salinities of the layers - now we must specify how thick each layer is (in meters). This is done in the `thickness_file.nc`. Again, some layers are initially unfilled, as we have negative buoyancy forcing on the shelf that creates highly dense waters. We therefore initialize the model to have some layers that are initially infinitesimally thin. The parameter `ADJUST_THICKNESS` adjusts all the layers to take into account the topography. 
 # Sponge and Tracer
-This experiment is designed to have its own packages for a passive tracer and an offshore sponge. The code for the tracer can be viewed in `MOM6-examples/src/MOM6/src/tracer/RGC_tracer.F90`. The tracer is a passive dye that tracks the water from the forcing region as it propagates offshore. Values of the tracer are set to 1.0 at the surface of the forcing region at each time step, and damped to zero within the sponge boundary offshore. The sponge boundary code is located in `MOM6-examples/src/MOM6/src/user/RGC_initialization.F90`. In MOM_input, the following need to be added:
+This experiment is designed to have its own packages for a passive tracer and an offshore sponge. The code for the tracer can be viewed in `MOM6-examples/src/MOM6/src/tracer/RGC_tracer.F90`. The tracer is a passive dye that tags water in the forcing region, tracing it as it propagates offshore and diluting through mixing. Values of the tracer are set to 1.0 at the surface of the forcing region at each time step, and damped to zero within the sponge boundary offshore. The sponge boundary code is located in `MOM6-examples/src/MOM6/src/user/RGC_initialization.F90`. In MOM_input, the following need to be added:
 ```
 SPONGE = True                   !   [Boolean] default = False
                                 ! If true, sponges may be applied anywhere in the domain.
@@ -320,7 +320,7 @@ CONT_SHELF_LENGTH = 15.0        ! Where tracer is set to 1.0 at surface.
 In order to turn on the sponge, we see that we need the file `sponge_IC.nc`. This is created by running the model with the sponge turned off for one time step. The model will generate an `Initial_state.nc` file which should be renamed to `sponge_IC.nc` and placed within the `INPUT/` directory. Then, the sponge can be turned on (TRUE) and as the model runs it will damp tracers and velocities within the offshore boundary to the initial conditions. The boundary conditions in y are periodic (`REENTRANT_Y = True` in MOM_input), the sponge is only applied offshore in x. 
 
 # Restarts and Output
-There are many additional runtime parameters that may be manipulated within MOM_input. The complete list of parameters and their defaults that may be added to MOM_input is located in MOM_parameter_doc.all. If one of the parameters from MOM_parameter_doc.all is not added to MOM_input, the default is used. Parameters that may be changed during runtime include time steps, domain size, viscosity, mixing parameterization choice, and length of the simulation. In this experiment we set `TIMEUNIT = 3600.0`, which defines the unit of time as one hour (3600 seconds). We then set `DAYMAX = 1440.0`, which is the length of the simulation in term of time units. 1440.0 hours is 60 days - the length of the simulation. If we want to restart the simulation, we specify `RESTINT = 1440.0`, which will save a restart file at 1440.0 hours into the `RESTART/` directory. To restart the simulation from 60 days, we do the following:
+There are many additional runtime parameters that may be manipulated within MOM_input. The complete list of parameters and their defaults that may be added to MOM_input is located in MOM_parameter_doc.all. If one of the parameters from MOM_parameter_doc.all is not added to MOM_input, the default is used. Examples of parameters that may be modified at runtime include time steps, domain size, viscosity, mixing parameterization choice, boundary conditions, and length of the simulation. In this experiment we set `TIMEUNIT = 3600.0`, which defines the unit of time as one hour (3600 seconds). We then set `DAYMAX = 1440.0`, which is the length of the simulation in term of time units. 1440.0 hours is 60 days - the length of the simulation. If we want to restart the simulation, we specify `RESTINT = 1440.0`, which will save a restart file at 1440.0 hours into the `RESTART/` directory. To restart the simulation from 60 days, we do the following:
 1. Copy the contents out of the `RESTART/` directory into the `INPUT/` directory.
 2. Save all the existing output files from the first 60 days or rename them, otherwise they will be overwritten. 
 3. Edit `input.nml`, changing `input_filename = 'n'` to `input_filename = 'r'`. ('n' stands for 'new', 'r' stands for 'restart'.)
